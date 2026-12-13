@@ -1,0 +1,16 @@
+# UniFi Protect doorbell -> go2rtc, so Control4 (or anything else) can pull a JPEG snapshot:
+#   http://<server-ip>:1984/api/frame.jpeg?src=doorbell
+#   docker compose up -d
+#
+# Set HOST_IP in a .env file next to this one (see .env.example) to publish the API on one
+# address only. go2rtc.yaml holds the Protect RTSP token: don't share or commit it.
+
+services:
+  go2rtc-doorbell:
+    image: alexxit/go2rtc:latest
+    container_name: go2rtc-doorbell
+    restart: unless-stopped
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml:ro
+    ports:
+      - "${HOST_IP:-0.0.0.0}:1984:1984"

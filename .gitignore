@@ -1,0 +1,4 @@
+# Real config holds the UniFi Protect RTSP token. Copy go2rtc.example.yaml to go2rtc.yaml.
+go2rtc.yaml
+# Local host address. Copy .env.example to .env.
+.env

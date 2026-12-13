@@ -1,0 +1,12 @@
+# UniFi Protect doorbell (Medium Resolution stream) for JPEG snapshots.
+# Copy to go2rtc.yaml and fill in the doorbell's address and token. go2rtc.yaml is git-ignored.
+#
+# Protect gives:  rtsps://<protect-ip>:7441/<token>?enableSrtp
+# Use instead:    rtsp://<protect-ip>:7447/<token>
+#   (rtsps -> rtsp, port 7441 -> 7447, drop ?enableSrtp)
+
+api:
+  listen: ":1984"
+
+streams:
+  doorbell: rtsp://<protect-ip>:7447/<token>
